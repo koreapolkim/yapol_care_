@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🚨영폴케어</title>
+
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#007BFF">
+
+<style>
+  :root{
+    --box-height: 140px;        /* 박스 높이 */
+    --box-gap: 10px;            /* 박스 간격 */
+    --box-radius: 12px;         /* 박스 라운드 */
+    --box-font: 14px;           /* 기본 폰트(자동 축소 시작점) */
+    --box-font-min: 10px;       /* 자동 축소 최소 폰트 */
+    --max-width: 420px;         /* 전체 최대 너비 */
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    margin: 15px;
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  h1, h2 { text-align: center; margin: 0 0 10px 0; }
+  #screen1 p {
+    font-size: 18px; line-height: 1.35; font-weight: bold;
+    margin-bottom: 16px; text-align: center;
+  }
+  .small-text-p { font-size: 16px; font-weight: normal; }
+
+  #screen1 .button-group {
+    display: flex; justify-content: center; gap: 12px;
+    width: 100%; max-width: var(--max-width); margin-top: 15px;
+  }
+  #screen1 button {
+    width: 48%; padding: 10px; font-size: 16px; border-radius: 12px;
+    border: none; background-color: #007BFF; color: white; cursor: pointer;
+    box-shadow: 0 3px 5px rgba(0,0,0,0.1); transition: background-color 0.3s ease;
+    user-select: none;
+  }
+  #screen1 button:hover { background-color: #0056b3; }
+  button span.sub-text { display: block; font-size: 16px; font-weight: normal; margin-top: 3px; }
+  .hidden { display: none; }
+
+  .multi-lang { margin: 10px 0; }
+  .title-text { margin-bottom: 8px; font-weight: bold; font-size: 14px; }
+  .list-item { margin-left: 16px; font-size: 13px; }
+
+  .back-button {
+    background-color: #555; margin-top: 25px; width: 80%; max-width: 280px;
+    padding: 12px; font-size: 14px; border: none; border-radius: 12px;
+    color: white; cursor: pointer; user-select: none;
+  }
+  .back-button:hover { background-color: #333; }
+
+  textarea {
+    width: 100%; font-size: 14px; box-sizing: border-box; padding: 6px;
+    resize: vertical; min-height: 52px; font-family: Arial, sans-serif;
+  }
+
+  .copy-right {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: var(--max-width); text-align: center;
+    font-size: 12px; color: #666; padding: 8px 0; background-color: #fff;
+    box-sizing: border-box; user-select: none; z-index: 1000;
+  }
+
+  /* ✅ 반응형 그리드: 기본 8칸 → 태블릿 4칸 → 작은 폰 3칸 → 아주 작은 폰 2칸 */
+  .box-row {
+    display: grid;
+    gap: var(--box-gap);
+    margin-top: var(--box-gap);
+    grid-template-columns: repeat(8, minmax(0, 1fr)); /* 기본: 8칸 */
+  }
+  @media (max-width: 900px){
+    .box-row { grid-template-columns: repeat(4, 1fr); } /* 태블릿: 4칸×2줄 */
+  }
+  @media (max-width: 600px){
+    .box-row { grid-template-columns: repeat(3, 1fr); } /* 작은 폰: 3칸×여러 줄 */
+  }
+  @media (max-width: 380px){
+    .box-row { grid-template-columns: repeat(2, 1fr); } /* 매우 작은 폰: 2칸 */
+  }
+
+  /* 박스(세로로 6줄 쌓기) */
+  .box-cell {
+    border: 2px solid #007BFF; border-radius: var(--box-radius);
+    height: var(--box-height);
+    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    padding: 8px 6px; box-sizing: border-box; background: #f0f8ff;
+    user-select: text; overflow: hidden;
+    font-size: var(--box-font); line-height: 1.15;
+    word-break: keep-all;            /* 임의 분할 방지 */
+    overflow-wrap: break-word;       /* 너무 길면 단어 경계에서 줄바꿈 */
+  }
+  .box-cell .lang-line { display: block; }
+</style>
+</head>
+<body>
+
+<!-- 화면 1: 메뉴 -->
+<div id="screen1">
+  <p>
+    무엇을 도와드릴까요?<br/>
+    <span class="small-text-p">What can we help you with?</span><br/>
+    <span class="small-text-p">我们能帮您什么吗？</span><br/>
+    <span class="small-text-p">Chúng tôi có thể giúp gì cho bạn?</span><br/>
+    <span class="small-text-p">Sizga qanday yordam berishimiz mumkin?</span><br/>
+    <span class="small-text-p">हामी तपाईंलाई के सहयोग गर्न सक्छौं?</span>
+  </p>
+  <div class="button-group">
+    <button type="button" onclick="showScreen('report')">
+      신고 접수
+      <span class="sub-text">Report / 报告 / Báo cáo / Hisobot / रिपोर्ट</span>
+    </button>
+    <button type="button" onclick="showScreen('consult')">
+      상담 문의
+      <span class="sub-text">Consult / 咨询 / Tư vấn / Maslahat / परामर्श</span>
+    </button>
+  </div>
+</div>
+
+<!-- 화면 2: 신고 접수 -->
+<div id="report" class="hidden">
+  <h2>신고 접수 / Report / 报告 / Báo cáo / Hisobot / रिपोर्ट</h2>
+
+  <!-- 1. 누가? -->
+  <div class="multi-lang">
+    <div class="title-text">1. 누가? (Who?) 谁? Ai là? Kim? को? Kim? </div>
+    <div class="box-row">
+      <!-- 8칸: 한국어 → 영어 → 중국어 → 베트남어 → 우즈베크어 → 네팔어 -->
+      <div class="box-cell" contenteditable="true">
+        <span class="lang-line">잃어버렸다</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span>
+      </div>
+      <div class="box-cell" contenteditable="true">
+        <span class="lang-line">습득하였다</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span>
+      </div>
+      <div class="box-cell" contenteditable="true">
+        <span class="lang-line">도난당했다</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span>
+      </div>
+      <div class="box-cell" contenteditable="true">
+        <span class="lang-line">폭행당했다</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span>
+      </div>
+      <div class="box-cell" contenteditable="true">
+        <span class="lang-line">교통사고 당했다</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span>
+      </div>
+      <div class="box-cell" contenteditable="true">
+        <span class="lang-line">사기 당했다</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span>
+      </div>
+      <div class="box-cell" contenteditable="true">
+        <span class="lang-line">실종되었다</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span>
+      </div>
+      <div class="box-cell" contenteditable="true">
+        <span class="lang-line">아프다</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 왜? -->
+  <div class="multi-lang">
+    <div class="title-text">2. 왜? (Why?) 为什么? Tại sao? Nega? कैसे? Чаро? </div>
+    <div class="box-row">
+      <div class="box-cell" contenteditable="true"><span class="lang-line">누가</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">언제</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">어디서</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">몇 회</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+    </div>
+  </div>
+
+  <!-- 3. 무엇을? -->
+  <div class="multi-lang">
+    <div class="title-text">3. 무엇을? (What?) 什么? Cái gì? Nima? क्या? Чӣ? </div>
+    <div class="box-row">
+      <div class="box-cell" contenteditable="true"><span class="lang-line">나는(내가)</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">친구가</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">직장동료가</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">남편이</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">부인이</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">자식이</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">모르는 사람이</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+    </div>
+  </div>
+
+  <!-- 4. 어떻게? -->
+  <div class="multi-lang">
+    <div class="title-text">4. 어떻게? (How?) 怎么? Như thế nào? Qanday? कैसे? Чӣ гуна? </div>
+    <div class="box-row">
+      <div class="box-cell" contenteditable="true"><span class="lang-line">이름</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">국적</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">연락처</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">생년월일</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">집주소</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">직업</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+    </div>
+  </div>
+
+  <!-- 5. 언제? -->
+  <div class="multi-lang">
+    <div class="title-text">5. 언제? (When?) 什么时候? Khi nào? Qachon? कब? Кайчан? </div>
+    <div class="box-row">
+      <div class="box-cell" contenteditable="true"><span class="lang-line">여권</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">외국인등록증</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">비자</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">증명서</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">보험</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+    </div>
+  </div>
+
+  <!-- 6. 어디서? -->
+  <div class="multi-lang">
+    <div class="title-text">6. 어디서? (Where?) 在哪里? Ở đâu? Qayerda? 어디? Қаерда? </div>
+    <div class="box-row">
+      <div class="box-cell" contenteditable="true"><span class="lang-line">자동차번호판</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">운전면허증</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">돈</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">휴대폰</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">지갑</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">자동차</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">신용카드</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+      <div class="box-cell" contenteditable="true"><span class="lang-line">자전거</span><span class="lang-line">English</span><span class="lang-line">中文</span><span class="lang-line">Tiếng Việt</span><span class="lang-line">Oʻzbek</span><span class="lang-line">नेपाली</span></div>
+    </div>
+  </div>
+
+  <!-- 7. 기타 상담 -->
+  <div class="multi-lang">
+    <div class="title-text">7. 기타 상담 (Other Consultation) 其他咨询 / Tư vấn khác / Boshqa maslaha / अन्य परामर्श / Другие консультации </div>
+    <textarea placeholder="예: 비자, 서류, 거주지 / Visa, documents, residence / 签证, 文件, 住所 / Thị thực, giấy tờ, nơi ở / Viza, hujjatlar, yashash joyi / वीज़ा, दस्तावेज़, निवास"></textarea>
+  </div>
+
+  <div class="multi-lang" style="margin-top:20px;">
+    <div class="title-text" style="font-size:14px;">👉 범죄 피해 종류 (Crime Types / 犯罪类型 / Loại tội phạm / Jinoyat turlari / अपराध प्रकार)</div>
+    <ul>
+      <li class="list-item">절도 (Theft / 盗窃 / Trộm cắp / O‘g‘rilik / चोरी)</li>
+      <li class="list-item">폭력 (Violence / 暴力 / Bạo lực / Zo‘ravonlik / हिंसा)</li>
+      <li class="list-item">사기 (Fraud / 诈骗 / Lừa đảo / Firibgarlik / धोखा)</li>
+      <li class="list-item">성범죄 (Sex Crime / 性犯罪 / Tội phạm tình dục / Jinsiy jinoyat / यौन अपराध)</li>
+      <li class="list-item">기타 (Others / 其他 / Khác / Boshqalar / अन्य)</li>
+    </ul>
+  </div>
+
+  <button type="button" class="back-button" onclick="showScreen('screen1')">뒤로가기 / Back</button>
+</div>
+
+<!-- 화면 3: 상담 문의 -->
+<div id="consult" class="hidden">
+  <h2 style="font-size:18px;">상담 문의 / Consult / 咨询 / Tư vấn / Maslahat / परामर्श</h2>
+
+  <div class="multi-lang" style="font-size:13px;">
+    <div class="title-text">• 영암경찰서 전화번호 (Police Station Phone / 警察局电话 / Điện thoại cảnh sát / Politsiya telefon raqami / पुलिस स्टेशन फोन 번호)</div>
+    <p>📞061-470-0346</p>
+  </div>
+
+  <div class="multi-lang" style="font-size:13px;">
+    <div class="title-text">• 영암군청 전화번호 (County Office Phone / 县政府电话 / Điện thoại huyện / Tuman hokimiyati telefoni / काउंटी कार्यालय फोन 번호)</div>
+    <p>📞061-470-2114</p>
+  </div>
+
+  <div class="multi-lang" style="font-size:13px;">
+    <div class="title-text">• 출입국외국인사무소 전화번호 (Immigration and Foreign Office Phone / 出入境外国人事务所电话号码 / Số điện thoại văn phòng người nước ngoài xuất nhập cảnh / Immigratsiya idorasining telefon raqami / अध्यागमन कार्यालयको फोन नम्बर)</div>
+    <p>📞061-282-7294</p>
+  </div>
+
+  <div class="multi-lang" style="font-size:13px;">
+    <div class="title-text">• 고용노동부 전화번호 (Ministry of Employment and Labor Phone / 雇佣劳动部电话 / Số điện thoại Bộ Lao động và Việc làm / Bandlik va Mehnat vazirligi telefoni / रोजगारी तथा श्रम मन्त्रालय फोन नम्बर)</div>
+    <p>📞061-280-0100</p>
+  </div>
+
+  <button type="button" class="back-button" onclick="showScreen('screen1')">뒤로가기 / Back</button>
+</div>
+
+<div class="copy-right"> Copyright © 영암경찰서 범죄예방대응과</div>
+
+<script>
+  function showScreen(id) {
+    document.getElementById('screen1').classList.add('hidden');
+    document.getElementById('report').classList.add('hidden');
+    document.getElementById('consult').classList.add('hidden');
+    document.getElementById(id).classList.remove('hidden');
+  }
+  document.querySelectorAll('.back-button').forEach(btn => {
+    btn.addEventListener('click', () => showScreen('screen1'));
+  });
+
+  // 박스 내용이 높이를 넘으면 폰트 크기를 자동으로 줄이기
+  function fitBoxCell(cell){
+    const min = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--box-font-min')) || 10;
+    cell.style.fontSize = 'var(--box-font)'; // 초기화
+    let size = parseFloat(getComputedStyle(cell).fontSize);
+    while (cell.scrollHeight > cell.clientHeight && size > min){
+      size -= 1;
+      cell.style.fontSize = size + 'px';
+    }
+  }
+  function fitAll(){ document.querySelectorAll('.box-cell').forEach(fitBoxCell); }
+  window.addEventListener('load', fitAll);
+  window.addEventListener('resize', fitAll);
+  document.addEventListener('input', (e)=>{
+    if(e.target.closest('.box-cell')) fitBoxCell(e.target.closest('.box-cell'));
+  });
+</script>
+
+</body>
+</html>
